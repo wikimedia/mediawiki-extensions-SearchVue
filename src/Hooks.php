@@ -114,17 +114,40 @@ class Hooks implements
 		$services = MediaWikiServices::getInstance();
 		$thumbnailProvider = $services->getSearchResultThumbnailProvider();
 
+		// Get the thumbnails of all results in one call to support hook
+		// handlers batching their queries.
+		$results = $resultSet->extractResults();
+		$titlesById = [];
+		foreach ( $results as $result ) {
+			$title = $result->getTitle();
+			if ( $title && $title->getArticleID() ) {
+				$titlesById[$title->getArticleID()] = $title;
+			}
+		}
+		$thumbnailsById = $titlesById
+			? $thumbnailProvider->getThumbnails( $titlesById, FullSearchResultWidget::THUMBNAIL_SIZE )
+			: [];
+
 		$formattedResultSet = [];
 
-		foreach ( $resultSet as $result ) {
-			if ( $result->getTitle() !== '' ) {
-				$thumbnails = $thumbnailProvider->getThumbnails(
-					[ $result->getTitle() ],
-					FullSearchResultWidget::THUMBNAIL_SIZE
-				);
+		foreach ( $results as $result ) {
+			$title = $result->getTitle();
+			if ( $title ) {
+				$pageId = $title->getArticleID();
+				if ( $pageId ) {
+					$thumbnail = $thumbnailsById[$pageId] ?? null;
+				} else {
+					// The batch uses page ids as keys, we have to fetch
+					// external pages one at a time.
+					$thumbnails = $thumbnailProvider->getThumbnails(
+						[ $title ],
+						FullSearchResultWidget::THUMBNAIL_SIZE
+					);
+					$thumbnail = $thumbnails ? reset( $thumbnails ) : null;
+				}
 
 				$formattedResult = new \stdClass;
-				$formattedResult->prefixedText = $result->getTitle()->getPrefixedText();
+				$formattedResult->prefixedText = $title->getPrefixedText();
 				$formattedResult->text = $result->getTextSnippet();
 
 				// TODO: This is just required as a fallback until the following patch is merged:
@@ -133,8 +156,7 @@ class Hooks implements
 					$formattedResult->snippetField = $result->getTextSnippetField();
 				}
 
-				if ( $thumbnails ) {
-					$thumbnail = reset( $thumbnails );
+				if ( $thumbnail ) {
 					$formattedResult->thumbnail = [
 						'width' => $thumbnail->getWidth(),
 						'height' => $thumbnail->getHeight(),
