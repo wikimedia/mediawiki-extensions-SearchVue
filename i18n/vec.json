@@ -1,0 +1,36 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"searchvue-aria-button": "Verzi l’anteprima de sta voze.",
+	"searchvue-dialog-title": "Anteprima de reserca",
+	"searchvue-dialog-aria-label": "Ła fenestra de l’anteprima ła xe desso verta. Ła mostra łe informasion prinsipałi de sta voze e i contegnùi corełà.",
+	"searchvue-desc": "Funsionałità Vue.js zontà a Special:Search e mijołoramenti",
+	"searchvue-close": "Sara",
+	"searchvue-next": "Vanti",
+	"searchvue-previous": "Indrio",
+	"searchvue-label": "Ativa l’anteprima dei rizultati de reserca",
+	"searchvue-loading": "Drio cargar l’anteprima",
+	"searchvue-no-content": "Nissun contegnùo da vardar in anteprima",
+	"searchvue-snippet-gotofullpage": "Va a ła pàjina conpleta",
+	"searchvue-snippet-gotofullpage-ns0": "Va a ła voze conpleta",
+	"searchvue-commons-viewmore": "Varda de pì",
+	"searchvue-commons-viewmore-mobile": "Varda pì imàjini",
+	"searchvue-commons-footnote": "In Wikimedia Commons",
+	"searchvue-commons-heading": "Imàjini corełà",
+	"searchvue-commons-heading-mobile": "Imàjini corełà da Wikimedia Commons",
+	"searchvue-article-sections-heading": "Sesion inte ła pàjina",
+	"searchvue-article-sections-heading-ns0": "Sesion inte ła voze",
+	"searchvue-more-sections": "+ altre $1 {{PLURAL:$1|sesion}}",
+	"searchvue-help": "Varda l’anteprima del contegnùo de ła pàjina e dei contegnùi corełà.",
+	"searchvue-links-subheading": "In $1",
+	"searchvue-links-heading": "Pàjine corełà in altri projeti",
+	"searchvue-links-showmore": "varda altre pàjine",
+	"tutorial-popup-title": "Anteprime dei rizultati de reserca",
+	"tutorial-popup-text1": "Struca l’estrato de ła voze par vedar l’anteprima del rizultato de reserca e i contegnùi corełà.",
+	"tutorial-popup-text2": "Te połi ativar e dezativar łe anteprime inte łe [[Special:Preferences#mw-prefsection-searchoptions|preferense de reserca]].",
+	"tutorial-popup-text-mobile": "Toca l’estrato de ła voze o ła fresia par vedar l’anteprima del rizultato de reserca e i contegnùi corełà.",
+	"tutorial-popup-close": "Sara"
+}
