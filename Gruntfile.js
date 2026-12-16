@@ -9,7 +9,6 @@ module.exports = function ( grunt ) {
 	grunt.initConfig( {
 		eslint: {
 			options: {
-				extensions: [ '.js', '.json', '.vue' ],
 				cache: true,
 				fix: grunt.option( 'fix' )
 			},
