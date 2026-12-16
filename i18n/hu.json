@@ -3,12 +3,14 @@
 		"authors": [
 			"Eukarióta",
 			"Hanna Tardos",
-			"Tacsipacsi"
+			"Tacsipacsi",
+			"Dj"
 		]
 	},
 	"searchvue-aria-button": "Nyisd meg a cikk előnézetét.",
 	"searchvue-dialog-title": "Keresési előnézet",
 	"searchvue-dialog-aria-label": "Az előnézetablak most nyitva van, ami a szócikk és kapcsolódó tartalmak legfontosabb információit jeleníti meg.",
+	"searchvue-desc": "A Speciális:Keresés lap Vue.js-alapú funkciókkal való bővítése és továbbfejlesztése",
 	"searchvue-close": "Bezárás",
 	"searchvue-next": "Következő",
 	"searchvue-previous": "Előző",
@@ -26,7 +28,9 @@
 	"searchvue-article-sections-heading-ns0": "Szakaszok a szócikkben",
 	"searchvue-more-sections": "+ $1 további {{PLURAL:$1|szakasz}}",
 	"searchvue-help": "A lap és kapcsolódó tartalmak előnézetének megjelenítése.",
+	"searchvue-links-subheading": "A(z) $1 wikin",
 	"searchvue-links-heading": "Kapcsolódó lapok más projektekben",
+	"searchvue-links-showmore": "További lapok megtekintése",
 	"tutorial-popup-title": "Keresési találatok előnézetei",
 	"tutorial-popup-text1": "Kattints a cikk részletére a keresési találat előnézetéhez és kapcsolódó tartalom megtekintéséhez.",
 	"tutorial-popup-text2": "A keresési előnézeteket a [[Special:Preferences#mw-prefsection-searchoptions|keresési beállításokban]] kapcsolhatod ki/be.",
