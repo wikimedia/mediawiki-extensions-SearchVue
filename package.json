@@ -25,8 +25,5 @@
 		"pinia": "3.0.4",
 		"stylelint-config-wikimedia": "0.19.3",
 		"vue": "3.5.14"
-	},
-	"eslintIgnore": [
-		"vendor/**"
-	]
+	}
 }

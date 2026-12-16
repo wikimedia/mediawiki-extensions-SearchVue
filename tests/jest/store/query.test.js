@@ -82,7 +82,7 @@ describe( 'Query store', () => {
 				} );
 
 				// Needs to test edge case where title with a "/" and other special character break the search preview
-				it( 'it encodes API parameters', () => {
+				it( 'encodes API parameters', () => {
 					const titleWithSpecialCharacters = 'title/!@#$%^';
 					const snippetFieldWithSpecialCharacters = 'field/!@#$%^';
 					dummyPayload[ 0 ] = titleWithSpecialCharacters;
@@ -111,7 +111,7 @@ describe( 'Query store', () => {
 					expect( store.sections ).toEqual( mockSections );
 
 				} );
-				it( 'it set the article description with `wikibase-shortdesc`', () => {
+				it( 'sets the article description with `wikibase-shortdesc`', () => {
 					const fakeDescription = 'Q146';
 					const dummyResponse = {
 						pageprops: {

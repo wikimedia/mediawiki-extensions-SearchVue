@@ -58,21 +58,18 @@ describe( 'Events store', () => {
 
 					expect( events.sessionId ).toContain( 'fakeRandomSession' );
 				} );
-				it( 'Logs "new-session" event', ( done ) => {
-					events.startNewEventLoggingSession()
-						.then( () => {
-							expect( mw.eventLog.submit ).toHaveBeenCalled();
-							expect( mw.eventLog.submit ).toHaveBeenCalledWith(
-								'mediawiki.searchpreview',
-								expect.objectContaining( {
-									action: 'new-session',
-									// eslint-disable-next-line camelcase
-									result_display_position: -1
-								} )
-							);
-							done();
-						} );
-				} );
+				it( 'Logs "new-session" event', () => events.startNewEventLoggingSession()
+					.then( () => {
+						expect( mw.eventLog.submit ).toHaveBeenCalled();
+						expect( mw.eventLog.submit ).toHaveBeenCalledWith(
+							'mediawiki.searchpreview',
+							expect.objectContaining( {
+								action: 'new-session',
+								// eslint-disable-next-line camelcase
+								result_display_position: -1
+							} )
+						);
+					} ) );
 			} );
 			describe( 'when eventLogging is already initialized', () => {
 				beforeEach( () => {
@@ -124,21 +121,18 @@ describe( 'Events store', () => {
 
 					expect( events.startNewEventLoggingSession ).not.toHaveBeenCalled();
 				} );
-				it( 'Should log a "dummy-action" event', ( done ) => {
-					events.logQuickViewEvent( dummyPayload )
-						.then( () => {
-							expect( mw.eventLog.submit ).toHaveBeenCalled();
-							expect( mw.eventLog.submit ).toHaveBeenCalledWith(
-								'mediawiki.searchpreview',
-								expect.objectContaining( {
-									action: 'dummy-action',
-									// eslint-disable-next-line camelcase
-									result_display_position: 10
-								} )
-							);
-							done();
-						} );
-				} );
+				it( 'Should log a "dummy-action" event', () => events.logQuickViewEvent( dummyPayload )
+					.then( () => {
+						expect( mw.eventLog.submit ).toHaveBeenCalled();
+						expect( mw.eventLog.submit ).toHaveBeenCalledWith(
+							'mediawiki.searchpreview',
+							expect.objectContaining( {
+								action: 'dummy-action',
+								// eslint-disable-next-line camelcase
+								result_display_position: 10
+							} )
+						);
+					} ) );
 			} );
 		} );
 	} );
