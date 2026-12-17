@@ -4,6 +4,7 @@ namespace SearchVue\Tests\Integration;
 
 use MediaWiki\Search\Entity\SearchResultThumbnail;
 use MediaWiki\Search\SearchResult;
+use MediaWiki\Search\SearchResultThumbnailProvider;
 use MediaWiki\Title\Title;
 use MediaWikiIntegrationTestCase;
 use MockSearchResultSet;
@@ -16,7 +17,7 @@ use Wikimedia\TestingAccessWrapper;
  */
 class HooksTest extends MediaWikiIntegrationTestCase {
 
-	public function testThumbnailsInOneHookCall() {
+	public function testThumbnailsInOneProviderCall() {
 		$titles = [];
 		foreach ( [ 'One', 'Two', 'Three' ] as $name ) {
 			$titles[] = $this->getExistingTestPage( "SearchVue HooksTest $name" )->getTitle();
@@ -26,16 +27,17 @@ class HooksTest extends MediaWikiIntegrationTestCase {
 
 		$calls = [];
 		$thumbnailPageId = $pageIds[1];
-		$this->setTemporaryHook( 'SearchResultProvideThumbnail',
-			static function ( array $pageIdentities, &$results ) use ( &$calls, $thumbnailPageId ) {
+		$thumbnail = new SearchResultThumbnail(
+			'image/png', null, 60, 40, null, 'https://example.org/thumb.png', 'Thumb.png'
+		);
+		$thumbnailProvider = $this->createNoOpMock( SearchResultThumbnailProvider::class, [ 'getThumbnails' ] );
+		$thumbnailProvider->method( 'getThumbnails' )->willReturnCallback(
+			static function ( array $pageIdentities ) use ( &$calls, $thumbnailPageId, $thumbnail ) {
 				$calls[] = array_keys( $pageIdentities );
-				if ( isset( $pageIdentities[$thumbnailPageId] ) ) {
-					$results[$thumbnailPageId] = new SearchResultThumbnail(
-						'image/png', null, 60, 40, null, 'https://example.org/thumb.png', 'Thumb.png'
-					);
-				}
+				return isset( $pageIdentities[$thumbnailPageId] ) ? [ $thumbnailPageId => $thumbnail ] : [];
 			}
 		);
+		$this->setService( 'SearchResultThumbnailProvider', $thumbnailProvider );
 
 		$hooks = new Hooks();
 		$titleMatches = null;
