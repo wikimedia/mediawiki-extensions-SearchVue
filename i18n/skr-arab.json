@@ -1,14 +1,37 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"searchvue-aria-button": "ایں مضمون دا پیش نظارہ کھولو۔",
+	"searchvue-dialog-title": "ڳول پیش نظارہ",
+	"searchvue-dialog-aria-label": "پیش منظر مکالمہ ہݨ کھلا ہے۔ ایہ ایں مضمون اَتے متعلقہ مواد بارے اہم معلومات ݙکھیندے۔",
+	"searchvue-desc": "Special:Search وچ Vue.js خصوصیت اضافے تے بہتریاں",
 	"searchvue-close": "بند کرو",
 	"searchvue-next": "اڳلا",
 	"searchvue-previous": "پچھلا",
+	"searchvue-label": "ڳول نتیجہ پیش نظارہ چالو کرو",
+	"searchvue-loading": "پیش نظارہ لوڈ تھیندا پئے",
+	"searchvue-no-content": "پیش نظارے کیتے کوئی مواد کائنی",
+	"searchvue-snippet-gotofullpage": "مکمل صفحے تے ونڄو",
+	"searchvue-snippet-gotofullpage-ns0": "مکمل مضمون تے ونڄو",
 	"searchvue-commons-viewmore": "ٻئے ݙیکھو",
 	"searchvue-commons-viewmore-mobile": "ٻیاں تصویراں ݙیکھو",
+	"searchvue-commons-footnote": "Wikimedia Commons وچ",
+	"searchvue-commons-heading": "متعلقہ تصویراں",
+	"searchvue-commons-heading-mobile": "Wikimedia Commons توں متعلقہ تصویراں",
+	"searchvue-article-sections-heading": "مضمون وچ حصے",
+	"searchvue-article-sections-heading-ns0": "مضمون وچ حصے",
+	"searchvue-more-sections": "+ $1 ہور {{PLURAL:$1|حصہ|حصے}}",
+	"searchvue-help": "مواد دا پیش نظارہ تے متعلقہ مواد ݙیکھو۔",
+	"searchvue-links-subheading": "$1 وچ",
+	"searchvue-links-heading": "ٻئے منصوبیاں وچ متعلقہ صفحے",
 	"searchvue-links-showmore": "ٻئے ورقے ݙیکھو",
+	"tutorial-popup-title": "ڳول نتیجہ پیش نظارے",
+	"tutorial-popup-text1": "مواد تے متعلقہ مواد دا پیش نظارہ ݙیکھݨ کیتے مضمون ٹکڑے تے ٹیپ کرو یا تیر تے کلک کرو۔",
+	"tutorial-popup-text2": "تساں [[Special:Preferences#mw-prefsection-searchoptions|ڳول ترجیحاں]] وچ پیش نظارے فعال تے غیر فعال کر سڳدے ہو۔",
+	"tutorial-popup-text-mobile": "مواد تے متعلقہ مواد دا پیش نظارہ ݙیکھݨ کیتے مضمون ٹکڑے تے ٹیپ کرو یا تیر تے کلک کرو۔",
 	"tutorial-popup-close": "بند کرو"
 }
